@@ -384,6 +384,7 @@ footer a:hover { color: var(--text); }
   text-decoration: none;
   box-shadow: 0 6px 18px rgba(74, 35, 40, 0.2);
 }
+.get[hidden] { display: none; }
 .get:hover { text-decoration: none; transform: translateY(-1px); }
 
 .chips {

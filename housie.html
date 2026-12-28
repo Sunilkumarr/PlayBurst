@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f86d4d">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body>
 <!-- Opened by the QR on a Housie ticket: housie.html#K7Q2M9XPRT. The code after the # stays
@@ -18,8 +18,9 @@
   <div class="wrap">
     <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="44" height="44"><span>Play Burst</span></a>
     <h1>Your Housie ticket</h1>
-    <p class="lede">Play it on your iPhone: get Play Burst, then join with the code below.</p>
-    <a class="get" href="https://apps.apple.com/app/id6839603897">Download on the App Store</a>
+    <p class="lede" id="lede">Play it on your iPhone: get Play Burst, then join with the code below.</p>
+    <a class="get" id="app-store" href="https://apps.apple.com/app/id6839603897">Download on the App Store</a>
+    <a class="get" id="google-play" href="https://play.google.com/store/apps/details?id=com.sunilkumar.playburst&amp;referrer=utm_source%3Dplayburst%26utm_campaign%3Dhousie-ticket" hidden>Get it on Google Play</a>
   </div>
 </header>
 <main><div class="wrap">
@@ -30,7 +31,7 @@
 </section>
 <h2 class="section-title">How to join</h2>
 <ol class="steps">
-  <li>Get <strong>Play Burst</strong>, free on the App Store.</li>
+  <li>Get <strong>Play Burst</strong>, free on <span id="step-store">the App Store</span>.</li>
   <li>Open <strong>Housie</strong> and tap <strong>Join a Game</strong>.</li>
   <li id="step-code">Type the ticket code, or scan the ticket's QR code from inside the app.</li>
 </ol>
@@ -41,6 +42,21 @@
   <nav aria-label="Footer"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="support.html">Support</a></nav>
 </div></footer>
 <script>
+(function () {
+  // On the day Play Burst is public on Google Play, change this to true, and "iPhone" to "phone"
+  // in the description at the top. Until then the page offers the
+  // iPhone app only, because the Google Play link would lead to "not found".
+  var onGooglePlay = false;
+  if (!onGooglePlay) return;
+  // Android gets Google Play, an iPhone the App Store, and anything else both.
+  var agent = navigator.userAgent;
+  var isAndroid = /Android/i.test(agent), isIPhone = /iPhone|iPad|iPod/i.test(agent);
+  document.getElementById("google-play").hidden = isIPhone;
+  document.getElementById("app-store").hidden = isAndroid;
+  if (isIPhone) return;
+  document.getElementById("lede").textContent = "Play it on your phone: get Play Burst, then join with the code below.";
+  document.getElementById("step-store").textContent = isAndroid ? "Google Play" : "the App Store or Google Play";
+})();
 (function () {
   // Same rules as the app: 2–9 and letters without I, L and O; the 10th character is a check
   // (the weighted sum of all ten, weights 1 to 10, is a multiple of 31).

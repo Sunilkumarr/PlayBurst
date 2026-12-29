@@ -9,14 +9,14 @@
 <meta name="theme-color" content="#f86d4d">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body>
 <!-- Opened by the QR on a Housie ticket: housie.html#K7Q2M9XPRT. The code after the # stays
      in the browser; it's never sent to the server. -->
 <header class="hero">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="44" height="44"><span>Play Burst</span></a>
+    <a class="brand" href="./"><img src="assets/logo.png" alt="" width="44" height="44"><span>Play Burst</span></a>
     <h1>Your Housie ticket</h1>
     <p class="lede" id="lede">Play it on your iPhone: get Play Burst, then join with the code below.</p>
     <a class="get" id="app-store" href="https://apps.apple.com/app/apple-store/id6839603897?pt=129867962&amp;ct=website-housie&amp;mt=8">Download on the App Store</a>
@@ -61,7 +61,9 @@
   // Same rules as the app: 2–9 and letters without I, L and O; the 10th character is a check
   // (the weighted sum of all ten, weights 1 to 10, is a multiple of 31).
   var alphabet = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
-  var raw = decodeURIComponent(location.hash.slice(1)).toUpperCase().replace(/[\s-]/g, "");
+  var typed;
+  try { typed = decodeURIComponent(location.hash.slice(1)); } catch (error) { return; }
+  var raw = typed.toUpperCase().replace(/[\s-]/g, "");
   if (raw.length !== 10) return;
   var sum = 0;
   for (var i = 0; i < 10; i++) {

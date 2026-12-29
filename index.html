@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#f86d4d">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=7">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -67,56 +67,36 @@
   <img src="assets/shots/impostor.jpg" width="400" height="868" loading="lazy" alt="One Word Impostor: only one player looks at the secret word.">
 </div>
 <h2 class="section-title" id="games">Games in the app</h2>
-<section class="card">
-<h3>Party games for a group</h3>
-<ul>
-  <li><strong>Charades:</strong> act it out and beat the clock, solo or in teams. <span class="count">3 to 12 players</span></li>
-  <li><strong>Mafia:</strong> night falls, secret roles come out, and the village has to find the Mafia. <span class="count">6 to 15 players</span></li>
-  <li><strong>Truth or Dare:</strong> pick a collection, from Icebreakers to Couples. <span class="count">2 to 12 players</span></li>
-  <li><strong>Never Have I Ever:</strong> own up to what you’ve done. <span class="count">2 to 12 players</span></li>
-  <li><strong>Who’s Most Likely:</strong> point at who’d do it. <span class="count">2 to 12 players</span></li>
-  <li><strong>Would You Rather?:</strong> choose in secret, then see how the group splits. <span class="count">2 to 20 players</span></li>
-  <li><strong>One Word Impostor:</strong> everyone gets the same word except one faker. <span class="count">3 to 8 players</span></li>
-  <li><strong>Headbands:</strong> hold the phone to your forehead and guess from the clues. <span class="count">2 to 12 players</span></li>
-  <li><strong>Bottle Spin:</strong> spin the bottle and see who it picks. <span class="count">2 to 10 players</span></li>
+<ul class="tiles">
+  <li><a class="tile" style="--tile: #ffe08a" href="charades.html"><img src="assets/games/charades.svg" width="114" height="88" alt=""><strong>Charades</strong><span>Act it out before the clock runs out.</span><span class="count">3 to 12 players</span><span class="more">How to play</span></a></li>
+  <li><a class="tile" style="--tile: #cfc4f5" href="mafia.html"><img src="assets/games/mafia.svg" width="114" height="88" alt=""><strong>Mafia</strong><span>Secret roles come out at night. Find the Mafia.</span><span class="count">6 to 15 players</span><span class="more">How to play</span></a></li>
+  <li><a class="tile" style="--tile: #f9c4dc" href="truth-or-dare.html"><img src="assets/games/truth-or-dare.svg" width="114" height="88" alt=""><strong>Truth or Dare</strong><span>Pick a collection, from Icebreakers to Couples.</span><span class="count">2 to 12 players</span><span class="more">How to play</span></a></li>
+  <li><a class="tile" style="--tile: #c9dcff" href="impostor.html"><img src="assets/games/one-word-impostor.svg" width="114" height="88" alt=""><strong>One Word Impostor</strong><span>Everyone knows the word except one faker.</span><span class="count">3 to 8 players</span><span class="more">How to play</span></a></li>
+  <li><a class="tile" style="--tile: #c3ecc9" href="never-have-i-ever.html"><img src="assets/games/never-have-i-ever.svg" width="114" height="88" alt=""><strong>Never Have I Ever</strong><span>Own up, or keep your last life.</span><span class="count">2 to 12 players</span><span class="more">How to play</span></a></li>
+  <li><div class="tile" style="--tile: #ffcfa8"><img src="assets/games/would-you-rather.svg" width="114" height="88" alt=""><strong>Would You Rather?</strong><span>Choose in secret, then see how the group splits.</span><span class="count">2 to 20 players</span></div></li>
+  <li><div class="tile" style="--tile: #bfe3ff"><img src="assets/games/most-likely.svg" width="114" height="88" alt=""><strong>Who’s Most Likely</strong><span>Point at who’d do it.</span><span class="count">2 to 12 players</span></div></li>
+  <li><div class="tile" style="--tile: #ffc2cc"><img src="assets/games/headbands.svg" width="114" height="88" alt=""><strong>Headbands</strong><span>Phone on your forehead. Guess from the clues.</span><span class="count">2 to 12 players</span></div></li>
+  <li><a class="tile" style="--tile: #ffe3a3" href="raja-mantri-chor-sipahi.html"><img src="assets/games/raja-mantri.svg" width="114" height="88" alt=""><strong>Raja Mantri Chor Sipahi</strong><span>The classic chit game.</span><span class="count">4 players</span><span class="more">How to play</span></a></li>
+  <li><a class="tile" style="--tile: #e5bdf0" href="antakshari.html"><img src="assets/games/antakshari.svg" width="114" height="88" alt=""><strong>Antakshari</strong><span>The song chain, in two teams.</span><span class="count">2 to 20 players</span><span class="more">How to play</span></a></li>
+  <li><a class="tile" style="--tile: #ffd2b8" href="housie-rules.html"><img src="assets/games/housie.svg" width="114" height="88" alt=""><strong>Housie</strong><span>Also called Tambola or 90-ball Bingo.</span><span class="count">2 or more players</span><span class="more">How to play</span></a></li>
+  <li><div class="tile" style="--tile: #a9e6df"><img src="assets/games/forbidden-words.svg" width="114" height="88" alt=""><strong>Forbidden Words</strong><span>Describe it without the words on the list.</span><span class="count">4 to 20 players</span></div></li>
+  <li><div class="tile" style="--tile: #ffd9c2"><img src="assets/games/draw-and-guess.svg" width="114" height="88" alt=""><strong>Draw &amp; Guess</strong><span>Draw the secret word while everyone guesses.</span><span class="count">2 to 12 players</span></div></li>
+  <li><div class="tile" style="--tile: #cfe8b5"><img src="assets/games/letter-rush.svg" width="114" height="88" alt=""><strong>Letter Rush</strong><span>One letter, a list of categories and a timer.</span><span class="count">2 to 12 players</span></div></li>
+  <li><div class="tile" style="--tile: #bfe8d4"><img src="assets/games/lowdown.svg" width="114" height="88" alt=""><strong>Lowdown</strong><span>A card game of memory and nerve.</span><span class="count">2 to 6 players</span></div></li>
+  <li><div class="tile" style="--tile: #d9d2ff"><img src="assets/games/know-me.svg" width="114" height="88" alt=""><strong>How Well Do You Know Me?</strong><span>Guess each other’s answers.</span><span class="count">2 players</span></div></li>
 </ul>
-</section>
-<section class="card">
-<h3>Word, drawing and card games</h3>
-<ul>
-  <li><strong>Forbidden Words:</strong> describe the word without saying the ones on the list. <span class="count">4 to 20 players</span></li>
-  <li><strong>Draw &amp; Guess:</strong> draw the secret word while everyone guesses. <span class="count">2 to 12 players</span></li>
-  <li><strong>Pass the Bomb:</strong> name something in the category before the fuse runs out. <span class="count">3 to 12 players</span></li>
-  <li><strong>Letter Rush:</strong> one letter, a list of categories and a timer. <span class="count">2 to 12 players</span></li>
-  <li><strong>Lowdown:</strong> a card game of memory and nerve. <span class="count">2 to 6 players</span></li>
-</ul>
-</section>
-<section class="card">
-<h3>Indian favourites</h3>
-<ul>
-  <li><strong><a href="raja-mantri-chor-sipahi.html">Raja Mantri Chor Sipahi</a>:</strong> the classic chit game. <span class="count">4 players</span></li>
-  <li><strong><a href="antakshari.html">Antakshari</a>:</strong> the song chain, in two teams. <span class="count">2 to 20 players</span></li>
-  <li><strong><a href="housie-rules.html">Housie</a>:</strong> also called Tambola or 90-ball Bingo. <span class="count">2 or more players</span></li>
-  <li><strong>Chowka Bara:</strong> a race board game with cowrie shells. <span class="count">2 to 4 players</span></li>
-</ul>
-</section>
+<p class="hint">Also in the app: Bottle Spin, Pass the Bomb, Chowka Bara, 3D dice, and quick games such as Balloon Pop, Reflex Rush and Tic Tac Toe.</p>
 <h2 class="section-title" id="choose">Which game should we play?</h2>
 <section class="card">
 <ul>
-  <li><strong>For two:</strong> Truth or Dare, Would You Rather?, or How Well Do You Know Me?, where you guess each other’s answers.</li>
-  <li><strong>For the family:</strong> Charades, Headbands, Antakshari or Housie.</li>
+  <li><strong>For two:</strong> <a href="truth-or-dare.html">Truth or Dare</a>, Would You Rather?, or How Well Do You Know Me?, where you guess each other’s answers.</li>
+  <li><strong>For the family:</strong> <a href="charades.html">Charades</a>, Headbands, Antakshari or Housie.</li>
   <li><strong>To break the ice:</strong> Would You Rather? or Who’s Most Likely.</li>
-  <li><strong>For a big group:</strong> Mafia needs at least 6. Antakshari and Would You Rather? take up to 20.</li>
-  <li><strong>For a birthday or house party:</strong> Bottle Spin, Pass the Bomb or One Word Impostor.</li>
+  <li><strong>For a big group:</strong> <a href="mafia.html">Mafia</a> needs at least 6. Antakshari and Would You Rather? take up to 20.</li>
+  <li><strong>For a birthday or house party:</strong> Bottle Spin, Pass the Bomb or <a href="impostor.html">One Word Impostor</a>.</li>
 </ul>
 <p>Moving between games? Game Night keeps one scoreboard for the whole evening.</p>
 </section>
-<h2 class="section-title">Learn the rules</h2>
-<div class="pages">
-  <a href="raja-mantri-chor-sipahi.html"><span class="icon i-yellow" aria-hidden="true">👑</span><strong>Raja Mantri Chor Sipahi</strong><span>The classic four-player chit game: rules and points.</span></a>
-  <a href="antakshari.html"><span class="icon i-coral" aria-hidden="true">🎤</span><strong>Antakshari</strong><span>The song chain in two teams: rules and ways to play.</span></a>
-  <a href="housie-rules.html"><span class="icon i-purple" aria-hidden="true">🎟️</span><strong>Housie (Tambola)</strong><span>How the ticket works, the prizes and how to host.</span></a>
-</div>
 <h2 class="section-title">Good to know</h2>
 <section class="card">
 <ul>
@@ -124,7 +104,8 @@
   <li><strong>Devices:</strong> iPhone and iPad with iOS or iPadOS 18.6 or later. The Android app is being tested and isn’t out yet.</li>
   <li><strong>Ages:</strong> 13 and over.</li>
   <li><strong>Languages:</strong> English, Hindi, Spanish, Portuguese, German, French, Japanese, Chinese, Arabic, Indonesian, Turkish and Korean.</li>
-  <li><strong>Privacy:</strong> your players, lists and scores stay on your device.</li>
+  <li><strong>Privacy:</strong> your players, lists and scores stay on your device. Read the <a href="privacy.html">Privacy Policy</a>.</li>
+  <li><strong>Who makes it:</strong> Sunil Kumar, an independent developer in India. Questions and ideas are welcome at <a href="mailto:playburstpartygame@gmail.com">playburstpartygame@gmail.com</a>.</li>
 </ul>
 </section>
 <section class="contact">
@@ -134,12 +115,6 @@
   </div>
   <a class="button" href="https://apps.apple.com/app/apple-store/id6839603897?pt=129867962&amp;ct=website-home&amp;mt=8">Download on the App Store</a>
 </section>
-<h2 class="section-title">About the app</h2>
-<div class="pages">
-  <a href="privacy.html"><span class="icon i-green" aria-hidden="true">🔒</span><strong>Privacy Policy</strong><span>Nothing that identifies you. Only crash reports, which you can turn off.</span></a>
-  <a href="terms.html"><span class="icon i-yellow" aria-hidden="true">📜</span><strong>Terms of Service</strong><span>The rules for using the app and Play Burst Plus.</span></a>
-  <a href="support.html"><span class="icon i-cyan" aria-hidden="true">💬</span><strong>Support</strong><span>Answers to common questions, and how to reach us.</span></a>
-</div>
 </div></main>
 <footer><div class="wrap">
   <span>© 2026 Play Burst: Group Party Games</span>

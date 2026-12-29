@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="114" height="88" viewBox="0 0 114 88"><defs><linearGradient id="g0" gradientUnits="userSpaceOnUse" x1="16.19" y1="5.1" x2="23.84" y2="92.6"><stop offset="0" stop-color="#FFE79A" stop-opacity="1"/><stop offset="1" stop-color="#F2A22E" stop-opacity="1"/></linearGradient></defs>
+<path d="M21.5,16.2Q53.49,1.83 87.48,10.42Q95.43,51.65 78.41,71.93Q61.14,89.34 41.11,75.19Q20.83,58.17 21.5,16.2Z" fill="url(#g0)"/>
+<path d="M27.61,20Q40.02,13.13 51.43,11.41" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="miter" stroke-opacity="0.55"/>
+<path d="M36.76,33.65Q42.46,24.48 50.38,32.46M61.86,31.46Q68.28,22.22 75.49,30.26" fill="none" stroke="#4A1024" stroke-width="5.04" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M38.85,49.37Q58.13,54.91 76.15,46.11Q75.29,69.31 59.51,70.69Q43.73,72.07 38.85,49.37Z" fill="#4A1024"/>
+<path d="M49.93,68.64Q58.51,59.21 68.58,67.01Q64.53,70.25 59.51,70.69Q54.49,71.13 49.93,68.64Z" fill="#FF6F91"/>
+</svg>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get the game you just played · Play Burst</title>
+<meta name="description" content="Get Play Burst, the party games app for one phone.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f86d4d">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css?v=7">
+<style>
+/* The game's own colour, from edge to edge. Light in both appearances, so the words stay dark. */
+.game { --game: #ffb59b; background: linear-gradient(color-mix(in srgb, var(--game), #fff 45%), var(--game)); color: #1d1210; padding: 18px 0 34px; text-align: center; }
+.game .brand { color: #1d1210; margin: 0 auto; }
+.game .brand img { width: 34px; height: 34px; border-radius: 9px; }
+.game .brand span { font-size: 17px; }
+.game .picture { display: block; width: 144px; height: 144px; margin: 14px auto 4px; }
+.game .picture.icon { width: 112px; height: 112px; margin: 24px auto 16px; border-radius: 26px; }
+.game h1 { margin: 0; font: 900 clamp(32px, 9vw, 46px)/1.06 var(--rounded); letter-spacing: -0.02em; text-wrap: balance; }
+.game .line { margin: 8px 0 0; font: 600 18px/1.35 var(--rounded); text-wrap: balance; }
+.game .facts { margin: 4px 0 0; font-size: 16px; }
+.game .store { display: flex; align-items: center; justify-content: center; width: min(100%, 340px); min-height: 56px; margin: 20px auto 0; padding: 12px 22px; border-radius: 999px; background: #1d1210; color: #fff; font: 800 18px/1.2 var(--rounded); text-decoration: none; }
+.game .store + .store { margin-top: 12px; }
+.game [hidden] { display: none !important; }
+.game .soon { width: min(100%, 340px); margin: 20px auto 0; padding: 14px 20px; border-radius: 22px; background: rgba(255, 255, 255, 0.72); font-size: 16px; line-height: 1.45; }
+.game .soon strong { display: block; font: 800 18px/1.3 var(--rounded); }
+.game .free { margin: 12px 0 0; font-size: 16px; }
+.game .open { display: inline-block; margin-top: 6px; padding: 10px 14px; color: #1d1210; font-weight: 700; }
+.game :focus-visible { outline-color: #1d1210; }
+</style>
+</head>
+<body>
+<!-- Opened by the QR code on a game's card in the app: get#charades. The app draws the code, so
+     this address must keep working for good: never rename this page or a game's name below. The
+     part after the # stays in the browser; it's never sent to the server. -->
+<header class="game" id="game">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/logo.png" alt="" width="34" height="34"><span>Play Burst</span></a>
+    <img class="picture icon" id="picture" src="assets/icon.png" alt="" width="144" height="144">
+    <h1 id="name">Party games on one phone</h1>
+    <p class="line" id="line">Pick a game, pass the phone and play.</p>
+    <p class="facts" id="facts" hidden></p>
+    <a class="store" id="app-store" href="https://apps.apple.com/app/apple-store/id6839603897?pt=129867962&amp;ct=game-card&amp;mt=8">Download on the App Store</a>
+    <a class="store" id="google-play" href="https://play.google.com/store/apps/details?id=com.sunilkumar.playburst&amp;referrer=utm_source%3Dplayburst%26utm_campaign%3Dgame-card" hidden>Get it on Google Play</a>
+    <p class="soon" id="soon" hidden><strong>Coming soon to Android</strong>Play Burst is being tested on Android now. It’s out on iPhone and iPad.</p>
+    <p class="free" id="free">Free to download. No ads, no account.</p>
+    <a class="open" id="open" hidden></a>
+  </div>
+</header>
+<main><div class="wrap">
+<h2 class="section-title">What you get</h2>
+<section class="card">
+<ul>
+  <li><strong>More than the game you played:</strong> <span id="others">Charades, Mafia, Truth or Dare, Housie</span> and many others.</li>
+  <li><strong>One phone for everyone:</strong> pass it round. Only one person needs the app.</li>
+  <li><strong>No internet needed</strong> once it’s on your phone.</li>
+</ul>
+<p><a href="./#games">See the games</a></p>
+</section>
+</div></main>
+<footer><div class="wrap">
+  <span>© 2026 Play Burst: Group Party Games</span>
+  <nav aria-label="Footer"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="support.html">Support</a></nav>
+</div></footer>
+<script>
+(function () {
+  // On the day Play Burst is public on Google Play, change this to true here and in housie.html.
+  var onGooglePlay = false;
+
+  // The names the app's links use (DeepLink), with each game's colour on Home
+  var games = {
+    "truth-or-dare": ["Truth or Dare", "Tell the truth. Or take the dare.", "2 to 12 players", "#f5b3db"],
+    "charades": ["Charades", "Act it out. Beat the clock.", "3 to 12 players", "#ffe066"],
+    "most-likely": ["Who’s Most Likely", "Point, vote and laugh.", "2 to 12 players", "#73c7fa"],
+    "would-you-rather": ["Would You Rather?", "Pick a side. Defend it.", "2 to 20 players", "#ff8f42"],
+    "never-have-i-ever": ["Never Have I Ever", "Done it? Own up. Last one in wins.", "2 to 12 players", "#bdf0c2"],
+    "forbidden-words": ["Forbidden Words", "Explain it. Don’t say it. Beat the clock!", "4 to 20 players", "#5cd1cc"],
+    "draw-and-guess": ["Draw & Guess", "Draw it. Pass it. Guess it.", "2 to 12 players", "#ffccad"],
+    "read-the-sky": ["Read the Sky", "One clue. Where’s the sun?", "2 to 12 players", "#b39ef5"],
+    "bottle-spin": ["Bottle Spin", "Spin it. See who it picks.", "2 to 10 players", "#8cdbcc"],
+    "pass-the-bomb": ["Pass the Bomb", "Answer fast. Don’t go boom.", "3 to 12 players", "#ccf052"],
+    "headbands": ["Headbands", "What’s on your head? Guess it fast!", "2 to 12 players", "#fa739e"],
+    "mafia": ["Mafia", "Night falls. Find the Mafia.", "6 to 15 players", "#d69eb3"],
+    "raja-mantri": ["Raja Mantri Chor Sipahi", "Draw a chit. Find the Chor.", "4 players", "#edcc78"],
+    "antakshari": ["Antakshari", "Sing a song from the last letter.", "2 to 20 players", "#ffbddb"],
+    "know-me": ["How Well Do You Know Me?", "Answer in secret. Can they guess it?", "2 players", "#ffa8a8"],
+    "lowdown": ["Lowdown", "Keep it low. Reveal to win!", "2 to 6 players", "#6bc28f"],
+    "housie": ["Housie", "Also called Tambola or 90-ball Bingo.", "2 or more players", "#ffad5c"],
+    "chowka-bara": ["Chowka Bara", "Toss the shells. Race to the center.", "2 to 4 players", "#dbb894"],
+    "letter-rush": ["Letter Rush", "One letter. Fill every column.", "Any number of players", "#b3c7e6"],
+    "one-word-impostor": ["One Word Impostor", "One word. One faker. Find them.", "3 to 8 players", "#c7b3ff"],
+    "tic-tac-toe": ["Tic Tac Toe", "A classic battle of Xs and Os.", "1 or 2 players", "#ffb821"],
+    "chess": ["Chess", "Trap the king to win.", "1 or 2 players", "#ccd6e0"],
+    "dice-roller": ["Dice Roller", "Let chance decide.", "Any number of players", "#9eb3ff"],
+    "fastest-finger": ["Fastest Finger", "Think fast. Tap first.", "1 or 2 players", "#26e8eb"],
+    "reflex-rush": ["Reflex Rush", "Wait for green. React fast.", "1 or 2 players", "#8ceb73"],
+    "balloon-pop": ["Balloon Pop", "Tap a balloon to pop it.", "1 player", "#ff8575"],
+    "bubble-order": ["Bubble Order", "Pop them in order.", "1 to 8 players", "#ff9ecc"],
+    "cowrie-toss": ["Cowrie Toss", "Toss the shells. Count the openings.", "Any number of players", "#e8c791"]
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var agent = navigator.userAgent;
+  // An iPad says it's a Mac; only the iPad has a touch screen
+  var isApple = /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
+  var isAndroid = !isApple && /Android/i.test(agent);
+
+  function show() {
+    var name = "";
+    try { name = decodeURIComponent(location.hash.slice(1)).toLowerCase(); } catch (error) { /* a broken address: the plain page */ }
+    if (!Object.prototype.hasOwnProperty.call(games, name)) return;
+    var game = games[name];
+    $("name").textContent = game[0];
+    $("line").textContent = game[1];
+    $("facts").textContent = game[2];
+    // Not the game they just played
+    $("others").textContent = ["Charades", "Mafia", "Truth or Dare", "Housie", "Chess"]
+      .filter(function (other) { return other !== game[0]; }).slice(0, 4).join(", ");
+    $("facts").hidden = false;
+    $("game").style.setProperty("--game", game[3]);
+    $("picture").className = "picture";
+    $("picture").src = "assets/cards/" + name + (name === "chess" || name === "read-the-sky" ? ".svg" : ".png");
+    document.title = "Get " + game[0] + " · Play Burst";
+    // Counts the downloads each game's card brings
+    $("app-store").href = $("app-store").href.replace(/ct=[^&]*/, "ct=card-" + name);
+    $("google-play").href = $("google-play").href.replace(/utm_campaign%3D.*$/, "utm_campaign%3Dcard-" + name);
+    if (name === "read-the-sky") $("free").textContent = "Play Burst is free to download, with no ads. This game is part of Play Burst Plus.";
+    if (isApple || isAndroid) {
+      $("open").href = "playburst://" + name;
+      $("open").textContent = "Already have it? Open " + game[0];
+      $("open").hidden = false;
+    }
+  }
+  if (isAndroid) {
+    $("app-store").hidden = true;
+    $("google-play").hidden = !onGooglePlay;
+    $("soon").hidden = onGooglePlay;
+    $("free").hidden = !onGooglePlay;  // nothing to download yet
+  } else if (!isApple) {
+    $("google-play").hidden = !onGooglePlay;
+  }
+  show();
+  addEventListener("hashchange", show);
+})();
+</script>
+</body>
+</html>
